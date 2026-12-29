@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+   base: '/business_website_template/',
   plugins: [react() as any, tailwindcss() as any],
 
   test: {
