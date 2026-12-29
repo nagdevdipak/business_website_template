@@ -76,13 +76,16 @@ export function ContactPage() {
 
   return (
     <div>
-      <section className="bg-navy-950 py-12 text-white sm:py-16">
+      <section className="bg-executive-band border-b border-navy-800/80 py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: 'Contact Us' }]} />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-amber-400">
-            Contact Us
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Get in Touch</h1>
+          <div className="mt-6 inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-gold-400" />
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
+              Contact Us
+            </p>
+          </div>
+          <h1 className="mt-2.5 text-3xl font-bold tracking-tight sm:text-4xl">Get in Touch</h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">
             Contact details below are editable placeholders awaiting official organization
             information.
@@ -93,17 +96,20 @@ export function ContactPage() {
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
         <NoticeBanner title="Live API endpoint:">
           Submissions are validated client- and server-side and posted to{' '}
-          <code className="rounded bg-slate-200 px-1 py-0.5 text-xs">POST /api/v1/contact</code>.
+          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-navy-950">
+            POST /api/v1/contact
+          </code>
+          .
         </NoticeBanner>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 lg:col-span-7">
             <h2 className="text-xl font-bold text-navy-950">Send an Enquiry</h2>
 
             {submitted && (
               <div
                 role="status"
-                className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+                className="mt-5 rounded-lg border border-emerald-200 border-l-4 border-l-emerald-600 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
               >
                 Thank you — your enquiry has been received and recorded.
               </div>
@@ -112,7 +118,7 @@ export function ContactPage() {
             {submitError && (
               <div
                 role="alert"
-                className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+                className="mt-5 rounded-lg border border-red-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 text-sm text-red-900"
               >
                 {submitError}
               </div>
@@ -133,10 +139,10 @@ export function ContactPage() {
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
                   />
                   {errors.name && (
-                    <p id="contact-name-error" className="mt-1 text-xs text-red-700">
+                    <p id="contact-name-error" className="mt-1.5 text-xs font-medium text-red-700">
                       {errors.name}
                     </p>
                   )}
@@ -155,10 +161,10 @@ export function ContactPage() {
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
                   />
                   {errors.email && (
-                    <p id="contact-email-error" className="mt-1 text-xs text-red-700">
+                    <p id="contact-email-error" className="mt-1.5 text-xs font-medium text-red-700">
                       {errors.email}
                     </p>
                   )}
@@ -176,7 +182,7 @@ export function ContactPage() {
                     type="tel"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
                   />
                 </div>
 
@@ -193,10 +199,10 @@ export function ContactPage() {
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                     aria-invalid={Boolean(errors.subject)}
                     aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
                   />
                   {errors.subject && (
-                    <p id="contact-subject-error" className="mt-1 text-xs text-red-700">
+                    <p id="contact-subject-error" className="mt-1.5 text-xs font-medium text-red-700">
                       {errors.subject}
                     </p>
                   )}
@@ -216,10 +222,10 @@ export function ContactPage() {
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                  className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-navy-900 focus:outline-2 focus:outline-navy-900"
                 />
                 {errors.message && (
-                  <p id="contact-message-error" className="mt-1 text-xs text-red-700">
+                  <p id="contact-message-error" className="mt-1.5 text-xs font-medium text-red-700">
                     {errors.message}
                   </p>
                 )}
@@ -228,7 +234,7 @@ export function ContactPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-md bg-navy-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 disabled:opacity-60"
+                className="inline-flex min-h-11 items-center rounded-lg bg-navy-950 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 motion-reduce:transition-none hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 disabled:opacity-60"
               >
                 {submitting ? 'Submitting…' : 'Submit Enquiry'}
               </button>
@@ -236,23 +242,31 @@ export function ContactPage() {
           </div>
 
           <aside className="space-y-6 lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+            <div className="rounded-xl border border-slate-200 border-t-2 border-t-gold-400 bg-white p-6 shadow-2xs sm:p-8">
               <h2 className="text-lg font-bold text-navy-950">Organization Contact Details</h2>
-              <dl className="mt-5 space-y-4 text-sm">
-                <div>
-                  <dt className="font-semibold text-slate-500">Email</dt>
+              <dl className="mt-5 space-y-4 divide-y divide-slate-100 text-sm">
+                <div className="pt-1">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Email
+                  </dt>
                   <dd className="mt-1 text-slate-900">{ORG_PLACEHOLDER.email}</dd>
                 </div>
-                <div>
-                  <dt className="font-semibold text-slate-500">Phone</dt>
+                <div className="pt-3">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Phone
+                  </dt>
                   <dd className="mt-1 text-slate-900">{ORG_PLACEHOLDER.phone}</dd>
                 </div>
-                <div>
-                  <dt className="font-semibold text-slate-500">Address</dt>
+                <div className="pt-3">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Address
+                  </dt>
                   <dd className="mt-1 text-slate-900">{ORG_PLACEHOLDER.address}</dd>
                 </div>
-                <div>
-                  <dt className="font-semibold text-slate-500">Office Hours</dt>
+                <div className="pt-3">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Office Hours
+                  </dt>
                   <dd className="mt-1 text-slate-900">{ORG_PLACEHOLDER.hours}</dd>
                 </div>
               </dl>

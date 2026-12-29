@@ -1,11 +1,60 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+
   --color-navy-950: #0b162c;
   --color-navy-900: #10213f;
   --color-navy-800: #1a335e;
+  --color-navy-700: #25457a;
   --color-accent-600: #b45309;
   --color-accent-500: #d97706;
+  --color-gold-500: #c59b27;
+  --color-gold-400: #d4af37;
+  --color-gold-300: #f1c967;
+  --color-surface: #f8fafc;
+  --color-surface-card: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: #0f172a;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  a,
+  button {
+    cursor: pointer;
+  }
+}
+
+.bg-executive-hero {
+  background-color: var(--color-navy-950);
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(212, 175, 55, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(26, 51, 94, 0.55), transparent 48%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+}
+
+.bg-executive-band {
+  background-color: var(--color-navy-950);
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.12), transparent 38%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
 }
 
 @media (prefers-reduced-motion: reduce) {

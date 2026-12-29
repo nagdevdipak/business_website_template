@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ORG_PLACEHOLDER, PRIMARY_NAV_GROUPS } from '../../data/sitemap';
+import { PRIMARY_NAV_GROUPS } from '../../data/sitemap';
+
 
 export function Header() {
   const { pathname } = useLocation();
@@ -37,25 +38,25 @@ export function Header() {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90"
+      className="sticky top-0 z-40 border-b border-slate-200/90 border-t-2 border-t-gold-400 bg-white/95 shadow-xs backdrop-blur supports-[backdrop-filter]:bg-white/90"
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
+          className="group flex items-center gap-3 rounded-lg py-1 pr-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-950 text-xs font-bold tracking-wider text-amber-400"
-          >
-            LOGO
-          </span>
+          <img
+            src="/logo.png?v=2"
+            alt="DD Golden Logo"
+            className="h-11 w-11 shrink-0 rounded-lg object-contain ring-1 ring-slate-200/80 transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+
           <span className="flex flex-col leading-tight">
-            <span className="text-sm font-bold text-navy-950 sm:text-base">
-              {ORG_PLACEHOLDER.name}
+            <span className="font-display text-sm font-bold tracking-tight text-navy-950 sm:text-base">
+              DD&apos;s Group of Companies
             </span>
-            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              Business Ecosystem Website
+            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-600 sm:block">
+              Business Ecosystem
             </span>
           </span>
         </Link>
@@ -77,15 +78,17 @@ export function Header() {
                   aria-expanded={isOpen}
                   aria-haspopup="menu"
                   onClick={() => setOpenGroup(isOpen ? null : group.id)}
-                  className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
                     isActive || isOpen
-                      ? 'bg-slate-100 text-navy-950'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-navy-950'
+                      ? 'bg-navy-950/5 text-navy-950'
+                      : 'text-slate-700 hover:bg-slate-100/80 hover:text-navy-950'
                   }`}
                 >
-                  {group.label}
+                  <span>{group.label}</span>
                   <svg
-                    className={`h-4 w-4 text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    className={`h-4 w-4 text-slate-500 transition-transform duration-200 motion-reduce:transition-none ${
+                      isOpen ? 'rotate-180 text-accent-600' : ''
+                    }`}
                     viewBox="0 0 20 20"
                     fill="currentColor"
                     aria-hidden="true"
@@ -102,9 +105,9 @@ export function Header() {
                   <div
                     role="menu"
                     aria-label={`${group.label} submenu`}
-                    className="absolute left-0 top-full z-50 mt-1 w-80 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
+                    className="absolute left-0 top-full z-50 mt-1.5 w-84 rounded-xl border border-slate-200 bg-white p-2 shadow-xl ring-1 ring-navy-950/5"
                   >
-                    <ul className="grid gap-0.5">
+                    <ul className="grid gap-1">
                       {group.items.map((item) => {
                         const itemActive = pathname === item.to;
                         return (
@@ -112,16 +115,16 @@ export function Header() {
                             <Link
                               role="menuitem"
                               to={item.to}
-                              className={`block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy-900 ${
+                              className={`block rounded-lg border-l-2 px-3 py-2.5 transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy-900 ${
                                 itemActive
-                                  ? 'bg-slate-100 text-navy-950'
-                                  : 'hover:bg-slate-50'
+                                  ? 'border-l-gold-400 bg-slate-50 text-navy-950'
+                                  : 'border-l-transparent hover:border-l-gold-400/70 hover:bg-slate-50'
                               }`}
                             >
                               <div className="text-sm font-semibold text-navy-950">
                                 {item.label}
                               </div>
-                              <div className="text-xs text-slate-500">{item.description}</div>
+                              <div className="mt-0.5 text-xs text-slate-600">{item.description}</div>
                             </Link>
                           </li>
                         );
@@ -135,10 +138,10 @@ export function Header() {
 
           <Link
             to="/news"
-            className={`rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
+            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
               pathname === '/news'
-                ? 'bg-slate-100 text-navy-950'
-                : 'text-slate-700 hover:bg-slate-50 hover:text-navy-950'
+                ? 'bg-navy-950/5 text-navy-950'
+                : 'text-slate-700 hover:bg-slate-100/80 hover:text-navy-950'
             }`}
           >
             News
@@ -146,9 +149,9 @@ export function Header() {
 
           <Link
             to="/contact"
-            className="ml-2 rounded-md bg-navy-950 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-navy-950 px-4 py-2 text-sm font-semibold text-white shadow-xs ring-1 ring-gold-400/30 transition-colors duration-200 motion-reduce:transition-none hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
           >
-            Contact Us
+            <span>Contact Us</span>
           </Link>
         </nav>
 
@@ -159,7 +162,7 @@ export function Header() {
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           onClick={() => setMobileOpen((open) => !open)}
-          className="inline-flex items-center justify-center rounded-md border border-slate-200 p-2 text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 lg:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 lg:hidden"
         >
           {mobileOpen ? (
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -178,22 +181,24 @@ export function Header() {
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 lg:hidden"
+          className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-lg lg:hidden"
         >
           <ul className="divide-y divide-slate-100">
             {PRIMARY_NAV_GROUPS.map((group) => {
               const expanded = mobileExpanded === group.id;
               return (
-                <li key={group.id} className="py-1.5">
+                <li key={group.id} className="py-1">
                   <button
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setMobileExpanded(expanded ? null : group.id)}
-                    className="flex w-full items-center justify-between rounded-md px-2 py-2 text-left text-sm font-semibold text-navy-950 hover:bg-slate-50"
+                    className="flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold text-navy-950 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
                   >
                     <span>{group.label}</span>
                     <svg
-                      className={`h-4 w-4 text-slate-500 transition-transform ${expanded ? 'rotate-180' : ''}`}
+                      className={`h-4 w-4 text-slate-500 transition-transform duration-200 motion-reduce:transition-none ${
+                        expanded ? 'rotate-180 text-accent-600' : ''
+                      }`}
                       viewBox="0 0 20 20"
                       fill="currentColor"
                       aria-hidden="true"
@@ -206,12 +211,12 @@ export function Header() {
                     </svg>
                   </button>
                   {expanded && (
-                    <ul className="mt-1 space-y-1 pl-3 pb-2">
+                    <ul className="mt-1 space-y-1 border-l-2 border-gold-400/50 pl-3 pb-2 ml-3">
                       {group.items.map((item) => (
                         <li key={item.to}>
                           <Link
                             to={item.to}
-                            className="block rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-navy-950"
+                            className="flex min-h-10 items-center rounded-md px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-navy-950"
                           >
                             {item.label}
                           </Link>
@@ -222,10 +227,10 @@ export function Header() {
                 </li>
               );
             })}
-            <li className="py-2">
+            <li className="py-1.5">
               <Link
                 to="/news"
-                className="block rounded-md px-2 py-2 text-sm font-semibold text-navy-950 hover:bg-slate-50"
+                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-navy-950 hover:bg-slate-50"
               >
                 News & Updates
               </Link>
@@ -233,7 +238,7 @@ export function Header() {
             <li className="pt-3">
               <Link
                 to="/contact"
-                className="block w-full rounded-md bg-navy-950 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-navy-800"
+                className="flex min-h-11 w-full items-center justify-center rounded-lg bg-navy-950 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-navy-800"
               >
                 Contact Us
               </Link>

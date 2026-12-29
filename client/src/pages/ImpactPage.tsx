@@ -10,7 +10,7 @@ export function ImpactPage() {
 
   return (
     <div>
-      <section className="bg-navy-950 py-12 text-white sm:py-16">
+      <section className="bg-executive-band border-b border-navy-800/80 py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={
@@ -19,10 +19,13 @@ export function ImpactPage() {
                 : [{ label: 'Our Impact' }]
             }
           />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-amber-400">
-            Our Impact
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          <div className="mt-6 inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-gold-400" />
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">
+              Our Impact
+            </p>
+          </div>
+          <h1 className="mt-2.5 text-3xl font-bold tracking-tight sm:text-4xl">
             {active ? active.label : 'Six Areas of Impact'}
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">
@@ -42,10 +45,11 @@ export function ImpactPage() {
         <nav aria-label="Impact categories" className="flex flex-wrap gap-2">
           <Link
             to="/impact"
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+            aria-current={!active ? 'page' : undefined}
+            className={`inline-flex min-h-10 items-center rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
               !active
-                ? 'border-navy-950 bg-navy-950 text-white'
-                : 'border-slate-300 bg-white text-slate-700 hover:border-navy-800'
+                ? 'border-navy-950 bg-navy-950 text-white shadow-xs'
+                : 'border-slate-300 bg-white text-slate-700 hover:border-navy-800 hover:text-navy-950'
             }`}
           >
             All Areas
@@ -56,10 +60,11 @@ export function ImpactPage() {
               <Link
                 key={item.slug}
                 to={`/impact/${item.slug}`}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+                aria-current={isSelected ? 'page' : undefined}
+                className={`inline-flex min-h-10 items-center rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
                   isSelected
-                    ? 'border-navy-950 bg-navy-950 text-white'
-                    : 'border-slate-300 bg-white text-slate-700 hover:border-navy-800'
+                    ? 'border-navy-950 bg-navy-950 text-white shadow-xs'
+                    : 'border-slate-300 bg-white text-slate-700 hover:border-navy-800 hover:text-navy-950'
                 }`}
               >
                 {item.label}
@@ -70,32 +75,49 @@ export function ImpactPage() {
 
         {active ? (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-8">
+            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 lg:col-span-8">
               <h2 className="text-xl font-bold text-navy-950">{active.label} Initiatives</h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600">{active.description}</p>
-              <div className="mt-6 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
+              <div className="mt-6 rounded-lg border border-dashed border-slate-300 bg-slate-50/70 p-6 text-sm text-slate-600">
                 Verified case studies, programmes, and administrator-approved metrics for{' '}
                 <strong>{active.label}</strong> will be rendered here once connected to the database.
               </div>
             </section>
-            <aside className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+            <aside className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs lg:col-span-4">
               <PlaceholderImage label={`${active.label} — Replace with approved image`} />
             </aside>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {IMPACT_CATEGORIES.map((item) => (
+            {IMPACT_CATEGORIES.map((item, idx) => (
               <Link
                 key={item.slug}
                 to={`/impact/${item.slug}`}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-navy-800"
+                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-all duration-200 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-navy-800 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
               >
                 <div>
-                  <h2 className="text-lg font-semibold text-navy-950">{item.label}</h2>
+                  <span className="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold tracking-wider text-navy-900">
+                    PILLAR {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h2 className="mt-3 text-lg font-semibold text-navy-950 group-hover:text-navy-800">
+                    {item.label}
+                  </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
                 </div>
-                <span className="mt-5 text-sm font-semibold text-accent-600">
-                  View {item.label} →
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600">
+                  <span>View {item.label}</span>
+                  <svg
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
                 </span>
               </Link>
             ))}

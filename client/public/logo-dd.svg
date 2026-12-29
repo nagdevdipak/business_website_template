@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DD golden monogram logo">
+  <defs>
+    <linearGradient id="ddGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE79C" />
+      <stop offset="40%" stop-color="#D4AF37" />
+      <stop offset="75%" stop-color="#B8860B" />
+      <stop offset="100%" stop-color="#F1C967" />
+    </linearGradient>
+    <linearGradient id="ddRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D365" />
+      <stop offset="100%" stop-color="#9A6B12" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B162C" stroke="url(#ddRing)" stroke-width="2.5" />
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="url(#ddGold)" stroke-width="0.75" opacity="0.5" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    fill="url(#ddGold)"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-2"
+  >DD</text>
+</svg>

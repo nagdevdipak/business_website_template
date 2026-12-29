@@ -55,7 +55,7 @@ export function AdminDashboardPage() {
 
   return (
     <div>
-      <section className="bg-navy-950 py-12 text-white">
+      <section className="bg-executive-band border-b border-navy-800/80 py-12 text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:flex-row sm:items-end sm:justify-between sm:px-6 lg:px-8">
           <div>
             <Breadcrumbs items={[{ label: 'Admin Dashboard' }]} />
@@ -68,7 +68,7 @@ export function AdminDashboardPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-fit rounded-md border border-slate-400 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
+              className="min-h-10 w-fit rounded-lg border border-slate-400/70 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-gold-300 hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
             >
               Sign Out ({state.user.name})
             </button>
@@ -88,7 +88,7 @@ export function AdminDashboardPage() {
             </NoticeBanner>
             <Link
               to="/login"
-              className="inline-flex rounded-md bg-navy-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+              className="inline-flex min-h-10 items-center rounded-lg bg-navy-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
             >
               Go to Sign In
             </Link>
@@ -98,14 +98,18 @@ export function AdminDashboardPage() {
         {state.status === 'ready' && (
           <>
             <NoticeBanner title="Real database values only:">
-              Every metric below is fetched directly from <code className="rounded bg-slate-200 px-1 py-0.5 text-xs">/api/v1/admin/dashboard</code>.
+              Every metric below is fetched directly from{' '}
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-navy-950">
+                /api/v1/admin/dashboard
+              </code>
+              .
             </NoticeBanner>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {COUNT_LABELS.map(({ key, label }) => (
                 <div
                   key={key}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="rounded-xl border border-slate-200 border-t-2 border-t-gold-400/70 bg-white p-5 shadow-2xs"
                 >
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     {label}
