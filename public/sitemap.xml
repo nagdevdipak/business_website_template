@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://example.com with the approved production domain before launch -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/who-we-are</loc></url>
+  <url><loc>https://example.com/business-ecosystem</loc></url>
+  <url><loc>https://example.com/philosophy</loc></url>
+  <url><loc>https://example.com/how-we-work</loc></url>
+  <url><loc>https://example.com/founder-cmd</loc></url>
+  <url><loc>https://example.com/achievements</loc></url>
+  <url><loc>https://example.com/books-and-thoughts</loc></url>
+  <url><loc>https://example.com/pan-india-global-vision</loc></url>
+  <url><loc>https://example.com/books</loc></url>
+  <url><loc>https://example.com/blogs</loc></url>
+  <url><loc>https://example.com/webinars</loc></url>
+  <url><loc>https://example.com/life-coach</loc></url>
+  <url><loc>https://example.com/foreign-tours</loc></url>
+  <url><loc>https://example.com/awards</loc></url>
+  <url><loc>https://example.com/impact</loc></url>
+  <url><loc>https://example.com/impact/employment</loc></url>
+  <url><loc>https://example.com/impact/entrepreneurship</loc></url>
+  <url><loc>https://example.com/impact/financial-literacy</loc></url>
+  <url><loc>https://example.com/impact/skill-development</loc></url>
+  <url><loc>https://example.com/impact/technology</loc></url>
+  <url><loc>https://example.com/impact/social-contribution</loc></url>
+  <url><loc>https://example.com/gallery</loc></url>
+  <url><loc>https://example.com/careers</loc></url>
+  <url><loc>https://example.com/careers/openings</loc></url>
+  <url><loc>https://example.com/careers/departments</loc></url>
+  <url><loc>https://example.com/careers/benefits</loc></url>
+  <url><loc>https://example.com/careers/apply</loc></url>
+  <url><loc>https://example.com/news</loc></url>
+  <url><loc>https://example.com/contact</loc></url>
+</urlset>
