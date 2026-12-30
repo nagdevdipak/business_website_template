@@ -1,14 +1,14 @@
 import { randomBytes } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth, requireRole } from '../../middleware/auth.js';
+import { optionalAuth, requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { BookModel } from '../books/book.model.js';
 import { createProviderOrder } from '../payments/payment.service.js';
-import { ORDER_STATUSES, OrderModel } from './order.model.js';
+import { ORDER_STATUSES, OrderModel, PAYMENT_STATUSES } from './order.model.js';
 
 const createOrderSchema = z.object({
   customer: z.object({
@@ -43,19 +43,29 @@ export const ordersRouter = Router();
 
 ordersRouter.post(
   '/',
+  optionalAuth,
   asyncHandler(async (req, res) => {
     const input = createOrderSchema.parse(req.body);
 
-    const bookIds = input.items.map((i) => i.bookId);
+    const bookIds = [...new Set(input.items.map((i) => i.bookId))];
     const books = await BookModel.find({ _id: { $in: bookIds }, status: 'published' }).lean();
     const bookMap = new Map(books.map((b) => [String(b._id), b]));
+
+    const requestedQtyByBook = new Map<string, number>();
+    for (const item of input.items) {
+      requestedQtyByBook.set(
+        item.bookId,
+        (requestedQtyByBook.get(item.bookId) ?? 0) + item.quantity,
+      );
+    }
 
     const snapshots = input.items.map((item) => {
       const book = bookMap.get(item.bookId);
       if (!book) {
         throw new AppError(404, 'BOOK_NOT_FOUND', `Book ${item.bookId} is not available.`);
       }
-      if (book.stock < item.quantity) {
+      const totalRequested = requestedQtyByBook.get(item.bookId) ?? item.quantity;
+      if (book.stock < totalRequested) {
         throw new AppError(
           409,
           'INSUFFICIENT_STOCK',
@@ -126,10 +136,16 @@ ordersRouter.get(
   asyncHandler(async (req, res) => {
     const { page, limit, skip } = parsePagination(req.query);
     const filter: Record<string, unknown> = {};
-    if (typeof req.query.paymentStatus === 'string') {
+    if (
+      typeof req.query.paymentStatus === 'string' &&
+      (PAYMENT_STATUSES as readonly string[]).includes(req.query.paymentStatus)
+    ) {
       filter.paymentStatus = req.query.paymentStatus;
     }
-    if (typeof req.query.orderStatus === 'string') {
+    if (
+      typeof req.query.orderStatus === 'string' &&
+      (ORDER_STATUSES as readonly string[]).includes(req.query.orderStatus)
+    ) {
       filter.orderStatus = req.query.orderStatus;
     }
     const [items, total] = await Promise.all([

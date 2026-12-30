@@ -18,9 +18,25 @@ async function start() {
     console.log(`[api] Listening on http://localhost:${env.PORT}/api/v1`);
   });
 
+  // Mitigate slow-client / Slowloris DoS attacks.
+  server.requestTimeout = 30_000;
+  server.headersTimeout = 15_000;
+  server.keepAliveTimeout = 65_000;
+
+  let shuttingDown = false;
   const shutdown = async () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+
+    const forceTimer = setTimeout(() => {
+      console.error('[api] Forced shutdown after timeout');
+      process.exit(1);
+    }, 10_000);
+    forceTimer.unref();
+
     server.close(async () => {
       await disconnectDatabase();
+      clearTimeout(forceTimer);
       process.exit(0);
     });
   };

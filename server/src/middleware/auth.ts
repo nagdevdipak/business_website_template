@@ -16,6 +16,7 @@ declare global {
   namespace Express {
     interface Request {
       user?: AuthUser;
+      rawBody?: string;
     }
   }
 }
@@ -28,6 +29,17 @@ export function getSessionCookieOptions(maxAgeMs = env.SESSION_TTL_HOURS * 60 * 
     path: '/',
     maxAge: maxAgeMs,
   };
+}
+
+export function optionalAuth(req: Request, _res: Response, next: NextFunction): void {
+  const token = req.cookies?.[SESSION_COOKIE_NAME];
+  if (typeof token === 'string' && token) {
+    const payload = verifySessionToken(token, env.SESSION_SECRET);
+    if (payload && USER_ROLES.includes(payload.role)) {
+      req.user = { id: payload.sub, role: payload.role };
+    }
+  }
+  next();
 }
 
 export function requireAuth(req: Request, _res: Response, next: NextFunction): void {

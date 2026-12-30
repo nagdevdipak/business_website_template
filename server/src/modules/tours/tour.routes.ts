@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
-import { publishStatusZodSchema, slugZodSchema } from '../../shared/cmsSchemas.js';
+import { publishStatusZodSchema, safeHttpUrlZodSchema, slugZodSchema } from '../../shared/cmsSchemas.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { TOUR_ENQUIRY_STATUSES, TourEnquiryModel, TourPackageModel } from './tour.model.js';
@@ -17,7 +17,7 @@ const createTourSchema = z.object({
   inclusions: z.array(z.string().trim().min(1)).default([]),
   exclusions: z.array(z.string().trim().min(1)).default([]),
   priceLabel: z.string().trim().min(1).max(100),
-  images: z.array(z.string().trim().url()).default([]),
+  images: z.array(safeHttpUrlZodSchema).default([]),
   status: publishStatusZodSchema,
 });
 
@@ -55,7 +55,10 @@ toursRouter.get(
   asyncHandler(async (req, res) => {
     const { page, limit, skip } = parsePagination(req.query);
     const filter: Record<string, unknown> = {};
-    if (typeof req.query.status === 'string') {
+    if (
+      typeof req.query.status === 'string' &&
+      (TOUR_ENQUIRY_STATUSES as readonly string[]).includes(req.query.status)
+    ) {
       filter.status = req.query.status;
     }
     const [items, total] = await Promise.all([

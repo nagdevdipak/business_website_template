@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
-import { publishStatusZodSchema, slugZodSchema } from '../../shared/cmsSchemas.js';
+import { publishStatusZodSchema, safeHttpUrlZodSchema, slugZodSchema } from '../../shared/cmsSchemas.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { BookModel } from './book.model.js';
@@ -13,7 +13,7 @@ const createBookSchema = z.object({
   slug: slugZodSchema,
   author: z.string().trim().min(2).max(160).default('Dr. D. D. Dhongade Patil'),
   description: z.string().trim().min(5).max(4000),
-  coverImage: z.string().trim().url().optional(),
+  coverImage: safeHttpUrlZodSchema.optional(),
   category: z.string().trim().min(2).max(80),
   price: z.coerce.number().min(0),
   currency: z.string().trim().length(3).toUpperCase().default('INR'),

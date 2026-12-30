@@ -5,6 +5,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
 import {
   publishStatusZodSchema,
+  safeHttpUrlZodSchema,
   seoZodSchema,
   slugZodSchema,
 } from '../../shared/cmsSchemas.js';
@@ -18,7 +19,7 @@ const createNewsSchema = z.object({
   summary: z.string().trim().min(5).max(600),
   content: z.string().min(1),
   category: z.string().trim().min(2).max(80),
-  coverImage: z.string().trim().url().optional(),
+  coverImage: safeHttpUrlZodSchema.optional(),
   featured: z.boolean().default(false),
   seo: seoZodSchema,
   status: publishStatusZodSchema,

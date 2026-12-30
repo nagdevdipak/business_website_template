@@ -68,6 +68,40 @@ describe('Phase 6 Business Workflows API', () => {
       });
     expect(overStock.status).toBe(409);
     expect(overStock.body.error.code).toBe('INSUFFICIENT_STOCK');
+
+    const duplicateItemOverStock = await request(app)
+      .post('/api/v1/orders')
+      .send({
+        customer: { name: 'Buyer', email: 'buyer@example.com', phone: '9876543210' },
+        shippingAddress: {
+          line1: '123 Main St',
+          city: 'Pune',
+          state: 'Maharashtra',
+          postalCode: '411001',
+        },
+        items: [
+          { bookId, quantity: 3 },
+          { bookId, quantity: 3 },
+        ],
+      });
+    expect(duplicateItemOverStock.status).toBe(409);
+    expect(duplicateItemOverStock.body.error.code).toBe('INSUFFICIENT_STOCK');
+
+    const authedOrder = await request(app)
+      .post('/api/v1/orders')
+      .set('Cookie', cookieFor('customer'))
+      .send({
+        customer: { name: 'Buyer', email: 'buyer@example.com', phone: '9876543210' },
+        shippingAddress: {
+          line1: '123 Main St',
+          city: 'Pune',
+          state: 'Maharashtra',
+          postalCode: '411001',
+        },
+        items: [{ bookId, quantity: 1 }],
+      });
+    expect(authedOrder.status).toBe(201);
+    expect(authedOrder.body.data.order.userId).toBe('user-customer');
   });
 
   it('POST /api/v1/payments/webhook verifies signature and is idempotent', async () => {
@@ -117,6 +151,16 @@ describe('Phase 6 Business Workflows API', () => {
       idempotent: true,
       paymentStatus: 'paid',
     });
+
+    const prettyRaw = JSON.stringify(payload, null, 2);
+    const prettySig = signWebhookPayload(prettyRaw, TEST_SECRET);
+    const prettyRes = await request(app)
+      .post('/api/v1/payments/webhook')
+      .set('Content-Type', 'application/json')
+      .set('x-payment-signature', prettySig)
+      .send(prettyRaw);
+    expect(prettyRes.status).toBe(200);
+    expect(prettyRes.body.data).toMatchObject({ idempotent: true, paymentStatus: 'paid' });
   });
 
   it('supports public enquiries and protects admin listing endpoints', async () => {

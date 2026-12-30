@@ -89,6 +89,23 @@ describe('Phase 8 Admin API & Audit Log', () => {
 
     vi.spyOn(UserModel, 'findByIdAndUpdate').mockReturnValue({
       lean: vi.fn().mockResolvedValue({
+        _id: adminId,
+        name: 'Admin User',
+        email: 'admin@example.com',
+        role: 'admin',
+        status: 'active',
+      }),
+    } as never);
+    const selfAuditSpy = vi.spyOn(AuditLogModel, 'create').mockResolvedValue({} as never);
+    const selfKeepActive = await request(app)
+      .patch(`/api/v1/admin/users/${adminId}`)
+      .set('Cookie', cookieFor('admin', adminId))
+      .send({ status: 'active' });
+    expect(selfKeepActive.status).toBe(200);
+    expect(selfAuditSpy).toHaveBeenCalled();
+
+    vi.spyOn(UserModel, 'findByIdAndUpdate').mockReturnValue({
+      lean: vi.fn().mockResolvedValue({
         _id: 'user-2',
         name: 'Editor User',
         email: 'editor@example.com',
@@ -140,5 +157,11 @@ describe('Phase 8 Admin API & Audit Log', () => {
         entityType: 'SiteSetting',
       }),
     );
+
+    const badLegalLink = await request(app)
+      .put('/api/v1/admin/settings')
+      .set('Cookie', cookieFor('admin'))
+      .send({ legalLinks: [{ label: 'Terms', url: 'javascript:alert(1)' }] });
+    expect(badLegalLink.status).toBe(400);
   });
 });

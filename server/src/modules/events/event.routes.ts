@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
-import { slugZodSchema } from '../../shared/cmsSchemas.js';
+import { safeHttpUrlZodSchema, slugZodSchema } from '../../shared/cmsSchemas.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { EVENT_STATUSES, EVENT_TYPES, EventModel, EventRegistrationModel } from './event.model.js';
@@ -13,12 +13,12 @@ const createEventSchema = z.object({
   slug: slugZodSchema,
   description: z.string().min(5),
   eventType: z.enum(EVENT_TYPES).default('webinar'),
-  bannerUrl: z.string().trim().url().optional(),
+  bannerUrl: safeHttpUrlZodSchema.optional(),
   startsAt: z.coerce.date(),
   endsAt: z.coerce.date().optional(),
   timeZone: z.string().trim().min(2).max(60).default('Asia/Kolkata'),
   venue: z.string().trim().max(300).optional(),
-  onlineLink: z.string().trim().url().optional(),
+  onlineLink: safeHttpUrlZodSchema.optional(),
   capacity: z.coerce.number().int().min(1).optional(),
   registrationDeadline: z.coerce.date().optional(),
   status: z.enum(EVENT_STATUSES).default('draft'),

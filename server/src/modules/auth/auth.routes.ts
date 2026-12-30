@@ -1,4 +1,4 @@
-import { Router, type NextFunction, type Request, type Response } from 'express';
+import { Router, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { env } from '../../config/env.js';
 import {
@@ -7,6 +7,7 @@ import {
   SESSION_COOKIE_NAME,
 } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
+import { asyncHandler } from '../../shared/asyncHandler.js';
 import { sendSuccess } from '../../shared/response.js';
 import { toPublicUser, UserModel } from '../users/user.model.js';
 import { loginSchema, registerSchema } from './auth.validation.js';
@@ -28,12 +29,6 @@ const authRateLimiter = rateLimit({
     },
   },
 });
-
-function asyncHandler(fn: (req: Request, res: Response, next: NextFunction) => Promise<void>) {
-  return (req: Request, res: Response, next: NextFunction) => {
-    fn(req, res, next).catch(next);
-  };
-}
 
 function issueSessionCookie(res: Response, userId: string, role: Parameters<typeof createSessionToken>[1]) {
   const ttlSeconds = env.SESSION_TTL_HOURS * 60 * 60;
@@ -79,13 +74,13 @@ authRouter.post(
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password.');
     }
 
-    if (user.status !== 'active') {
-      throw new AppError(403, 'ACCOUNT_SUSPENDED', 'This account is currently suspended.');
-    }
-
     const passwordMatches = await verifyPassword(input.password, user.passwordHash);
     if (!passwordMatches) {
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password.');
+    }
+
+    if (user.status !== 'active') {
+      throw new AppError(403, 'ACCOUNT_SUSPENDED', 'This account is currently suspended.');
     }
 
     user.lastLoginAt = new Date();

@@ -33,3 +33,19 @@ export const slugZodSchema = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase alphanumeric with hyphens');
 
 export const publishStatusZodSchema = z.enum(PUBLISH_STATUSES).default('draft');
+
+/**
+ * Validates that a URL strictly uses http: or https: to prevent javascript:/data: XSS.
+ */
+export const safeHttpUrlZodSchema = z
+  .string()
+  .trim()
+  .url('Please provide a valid URL.')
+  .refine((value) => {
+    try {
+      const protocol = new URL(value).protocol;
+      return protocol === 'http:' || protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }, 'URL must use http or https protocol.');

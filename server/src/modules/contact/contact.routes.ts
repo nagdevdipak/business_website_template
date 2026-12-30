@@ -37,7 +37,10 @@ contactRouter.get(
   asyncHandler(async (req, res) => {
     const { page, limit, skip } = parsePagination(req.query);
     const filter: Record<string, unknown> = {};
-    if (typeof req.query.status === 'string') {
+    if (
+      typeof req.query.status === 'string' &&
+      (CONTACT_STATUSES as readonly string[]).includes(req.query.status)
+    ) {
       filter.status = req.query.status;
     }
     const [items, total] = await Promise.all([

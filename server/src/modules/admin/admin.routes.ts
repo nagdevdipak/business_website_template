@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
+import { safeHttpUrlZodSchema } from '../../shared/cmsSchemas.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { BlogPostModel } from '../blogs/blog.model.js';
@@ -36,17 +37,32 @@ const updateUserSchema = z
 const updateSettingsSchema = z.object({
   brandName: z.string().trim().min(2).max(160).optional(),
   tagline: z.string().trim().min(2).max(300).optional(),
-  logoUrl: z.string().trim().url().optional(),
+  logoUrl: safeHttpUrlZodSchema.optional(),
   contactEmail: z.string().trim().email().optional(),
   contactPhone: z.string().trim().max(40).optional(),
   address: z.string().trim().max(400).optional(),
   officeHours: z.string().trim().max(160).optional(),
   socialLinks: z
-    .array(z.object({ platform: z.string().trim().min(1), url: z.string().trim().url() }))
+    .array(z.object({ platform: z.string().trim().min(1), url: safeHttpUrlZodSchema }))
     .max(15)
     .optional(),
   legalLinks: z
-    .array(z.object({ label: z.string().trim().min(1), url: z.string().trim().min(1) }))
+    .array(
+      z.object({
+        label: z.string().trim().min(1),
+        url: z
+          .string()
+          .trim()
+          .min(1)
+          .refine(
+            (val) =>
+              val.startsWith('/') && !val.startsWith('//')
+                ? true
+                : /^https?:\/\//i.test(val),
+            'URL must be a relative path starting with / or an http(s) URL.',
+          ),
+      }),
+    )
     .max(15)
     .optional(),
 });
@@ -136,7 +152,10 @@ adminRouter.patch(
   asyncHandler(async (req, res) => {
     const input = updateUserSchema.parse(req.body);
 
-    if (req.params.id === req.user!.id && (input.status === 'suspended' || input.role !== 'admin')) {
+    if (
+      req.params.id === req.user!.id &&
+      (input.status === 'suspended' || (input.role !== undefined && input.role !== 'admin'))
+    ) {
       throw new AppError(400, 'SELF_LOCKOUT', 'Administrators cannot suspend or demote themselves.');
     }
 

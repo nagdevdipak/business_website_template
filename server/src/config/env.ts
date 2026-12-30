@@ -10,7 +10,9 @@ const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(5000),
+    TRUST_PROXY: z.coerce.number().int().min(0).max(10).default(0),
     CLIENT_ORIGIN: z.string().url().default('http://localhost:5173'),
+    EXTRA_ALLOWED_ORIGINS: z.string().default(''),
     MONGODB_URI: z.string().min(1).default('mongodb://127.0.0.1:27017/business_ecosystem'),
     SESSION_SECRET: z
       .string()
@@ -23,17 +25,42 @@ const envSchema = z
     EMAIL_PROVIDER: z.string().default('console'),
     EMAIL_FROM: z.string().default('no-reply@example.com'),
     PAYMENT_PROVIDER: z.string().default('mock'),
+    PAYMENT_WEBHOOK_SECRET: z.string().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === 'production') {
       if (data.SESSION_SECRET === DEV_SESSION_SECRET || data.SESSION_SECRET.length < 32) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['SESSION_SECRET'],
           message: 'In production, SESSION_SECRET must be a unique secret of at least 32 characters.',
         });
       }
+      if (!data.PAYMENT_WEBHOOK_SECRET || data.PAYMENT_WEBHOOK_SECRET.length < 32) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['PAYMENT_WEBHOOK_SECRET'],
+          message: 'In production, PAYMENT_WEBHOOK_SECRET must be set and at least 32 characters.',
+        });
+      } else if (data.PAYMENT_WEBHOOK_SECRET === data.SESSION_SECRET) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['PAYMENT_WEBHOOK_SECRET'],
+          message: 'In production, PAYMENT_WEBHOOK_SECRET must be distinct from SESSION_SECRET.',
+        });
+      }
     }
+  })
+  .transform((data) => {
+    const extras = data.EXTRA_ALLOWED_ORIGINS.split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const origins = [data.CLIENT_ORIGIN, ...extras].map((rawOrigin) => new URL(rawOrigin).origin);
+    return {
+      ...data,
+      ALLOWED_ORIGINS: [...new Set(origins)],
+      RESOLVED_WEBHOOK_SECRET: data.PAYMENT_WEBHOOK_SECRET || data.SESSION_SECRET,
+    };
   });
 
 export type Env = z.infer<typeof envSchema>;

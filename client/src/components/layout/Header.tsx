@@ -46,7 +46,7 @@ export function Header() {
           className="group flex items-center gap-3 rounded-lg py-1 pr-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
         >
           <img
-            src="/logo.png?v=2"
+            src={`${import.meta.env.BASE_URL}logo.png?v=2`}
             alt="DD Golden Logo"
             className="h-11 w-11 shrink-0 rounded-lg object-contain ring-1 ring-slate-200/80 transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none"
           />

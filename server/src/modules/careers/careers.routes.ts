@@ -45,9 +45,17 @@ const applySchema = z.object({
   email: z.string().trim().toLowerCase().email(),
   phone: z.string().trim().min(7).max(30),
   coverNote: z.string().trim().max(2000).optional(),
-  resumeKey: z.string().trim().min(3).max(300),
+  resumeKey: z
+    .string()
+    .trim()
+    .min(3)
+    .max(300)
+    .regex(
+      /^resumes\/[a-zA-Z0-9_-]+\.(pdf|doc|docx)$/i,
+      'Invalid resume storage key.',
+    ),
   consent: z.literal(true, {
-    errorMap: () => ({ message: 'Consent to process your application data is required.' }),
+    message: 'Consent to process your application data is required.',
   }),
 });
 
@@ -202,7 +210,10 @@ careersRouter.get(
     if (typeof req.query.jobId === 'string' && req.query.jobId.trim()) {
       filter.jobId = req.query.jobId.trim();
     }
-    if (typeof req.query.status === 'string' && req.query.status.trim()) {
+    if (
+      typeof req.query.status === 'string' &&
+      (APPLICATION_STATUSES as readonly string[]).includes(req.query.status.trim())
+    ) {
       filter.status = req.query.status.trim();
     }
 

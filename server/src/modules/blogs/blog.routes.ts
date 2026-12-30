@@ -5,6 +5,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
 import {
   publishStatusZodSchema,
+  safeHttpUrlZodSchema,
   seoZodSchema,
   slugZodSchema,
 } from '../../shared/cmsSchemas.js';
@@ -20,7 +21,7 @@ const createBlogSchema = z.object({
   author: z.string().trim().min(2).max(120),
   category: z.string().trim().min(2).max(80),
   tags: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
-  coverImage: z.string().trim().url().optional(),
+  coverImage: safeHttpUrlZodSchema.optional(),
   seo: seoZodSchema,
   status: publishStatusZodSchema,
 });

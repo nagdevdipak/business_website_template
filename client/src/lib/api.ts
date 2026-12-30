@@ -1,5 +1,5 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || 'http://localhost:5000/api/v1';
+const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '');
+const API_BASE_URL = configuredBaseUrl || (import.meta.env.PROD ? '' : 'http://localhost:5000/api/v1');
 
 export interface ApiSuccess<T> {
   success: true;
@@ -50,16 +50,31 @@ export interface DashboardCounts {
 }
 
 async function parseApiResponse<T>(response: Response): Promise<ApiSuccess<T>> {
-  const body = (await response.json()) as ApiSuccess<T> | ApiFailure;
-  if (!response.ok || !body.success) {
-    const message = !body.success ? body.error.message : `Request failed with ${response.status}`;
+  let body: ApiSuccess<T> | ApiFailure | null = null;
+  try {
+    body = (await response.json()) as ApiSuccess<T> | ApiFailure;
+  } catch {
+    body = null;
+  }
+  if (!response.ok || !body || !body.success) {
+    const message =
+      body && !body.success ? body.error.message : `Request failed with ${response.status}`;
     throw new Error(message);
   }
   return body;
 }
 
+function getApiUrl(path: string): string {
+  if (!API_BASE_URL) {
+    throw new Error(
+      'API service URL is not configured for production. Set VITE_API_BASE_URL at build time.',
+    );
+  }
+  return `${API_BASE_URL}${path}`;
+}
+
 export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<ApiSuccess<T>> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(getApiUrl(path), {
     method: 'GET',
     credentials: 'include',
     headers: { Accept: 'application/json' },
@@ -69,12 +84,13 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<Api
 }
 
 export async function apiPost<T>(path: string, payload?: unknown): Promise<ApiSuccess<T>> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(getApiUrl(path), {
     method: 'POST',
     credentials: 'include',
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
+      'X-Requested-With': 'fetch',
     },
     body: payload === undefined ? undefined : JSON.stringify(payload),
   });

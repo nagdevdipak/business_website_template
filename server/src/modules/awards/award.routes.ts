@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
-import { publishStatusZodSchema } from '../../shared/cmsSchemas.js';
+import { publishStatusZodSchema, safeHttpUrlZodSchema } from '../../shared/cmsSchemas.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { AwardModel } from './award.model.js';
@@ -13,7 +13,7 @@ const createAwardSchema = z.object({
   issuer: z.string().trim().min(2).max(200),
   date: z.coerce.date(),
   description: z.string().trim().min(5).max(2000),
-  mediaUrl: z.string().trim().url().optional(),
+  mediaUrl: safeHttpUrlZodSchema.optional(),
   status: publishStatusZodSchema,
 });
 
@@ -25,7 +25,7 @@ awardsRouter.get(
   '/',
   asyncHandler(async (req, res) => {
     const { page, limit, skip } = parsePagination(req.query);
-    const filter = { status: 'published' };
+    const filter = { status: 'published' as const };
     const [items, total] = await Promise.all([
       AwardModel.find(filter).sort({ date: -1 }).skip(skip).limit(limit).lean(),
       AwardModel.countDocuments(filter),

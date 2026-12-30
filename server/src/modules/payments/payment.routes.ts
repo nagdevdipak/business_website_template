@@ -18,7 +18,7 @@ paymentsRouter.post(
   '/webhook',
   asyncHandler(async (req, res) => {
     const signature = req.header('x-payment-signature') ?? '';
-    const rawBody = JSON.stringify(req.body ?? {});
+    const rawBody = req.rawBody ?? JSON.stringify(req.body ?? {});
 
     if (!verifyWebhookSignature(rawBody, signature)) {
       throw new AppError(401, 'INVALID_SIGNATURE', 'Webhook signature verification failed.');

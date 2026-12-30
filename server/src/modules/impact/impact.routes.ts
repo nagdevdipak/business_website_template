@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
-import { publishStatusZodSchema } from '../../shared/cmsSchemas.js';
+import { publishStatusZodSchema, safeHttpUrlZodSchema } from '../../shared/cmsSchemas.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { IMPACT_CATEGORIES, ImpactItemModel } from './impact.model.js';
@@ -22,7 +22,7 @@ const createImpactSchema = z.object({
     )
     .max(20)
     .default([]),
-  mediaUrl: z.string().trim().url().optional(),
+  mediaUrl: safeHttpUrlZodSchema.optional(),
   status: publishStatusZodSchema,
 });
 

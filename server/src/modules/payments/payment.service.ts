@@ -17,14 +17,14 @@ export function createProviderOrder(orderNumber: string): ProviderOrderResult {
   };
 }
 
-export function signWebhookPayload(rawPayload: string, secret = env.SESSION_SECRET): string {
+export function signWebhookPayload(rawPayload: string, secret = env.RESOLVED_WEBHOOK_SECRET): string {
   return createHmac('sha256', secret).update(rawPayload).digest('hex');
 }
 
 export function verifyWebhookSignature(
   rawPayload: string,
   providedSignature: string,
-  secret = env.SESSION_SECRET,
+  secret = env.RESOLVED_WEBHOOK_SECRET,
 ): boolean {
   if (!providedSignature) return false;
   const expected = Buffer.from(signWebhookPayload(rawPayload, secret), 'hex');

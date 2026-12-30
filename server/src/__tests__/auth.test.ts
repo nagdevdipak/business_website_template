@@ -46,6 +46,7 @@ describe('Phase 4 Authentication & RBAC', () => {
     const valid = loadEnv({
       NODE_ENV: 'production',
       SESSION_SECRET: 'a-very-strong-unique-production-secret-123456',
+      PAYMENT_WEBHOOK_SECRET: 'a-distinct-production-webhook-secret-987654',
     });
     expect(valid.NODE_ENV).toBe('production');
   });

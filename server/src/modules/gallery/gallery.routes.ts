@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { requireAuth, requireRole } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler } from '../../shared/asyncHandler.js';
-import { publishStatusZodSchema } from '../../shared/cmsSchemas.js';
+import { publishStatusZodSchema, safeHttpUrlZodSchema } from '../../shared/cmsSchemas.js';
 import { buildPaginationMeta, parsePagination } from '../../shared/pagination.js';
 import { sendSuccess } from '../../shared/response.js';
 import { GALLERY_CATEGORIES, GalleryItemModel } from './gallery.model.js';
@@ -11,7 +11,7 @@ import { GALLERY_CATEGORIES, GalleryItemModel } from './gallery.model.js';
 const createGallerySchema = z.object({
   category: z.enum(GALLERY_CATEGORIES),
   title: z.string().trim().min(2).max(200),
-  mediaUrl: z.string().trim().url(),
+  mediaUrl: safeHttpUrlZodSchema,
   mediaType: z.enum(['image', 'video']).default('image'),
   caption: z.string().trim().min(1).max(400),
   altText: z.string().trim().min(2).max(250),
